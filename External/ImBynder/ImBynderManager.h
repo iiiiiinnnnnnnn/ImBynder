@@ -9,6 +9,8 @@
 #include <typeinfo>
 #include <imgui.h>
 #include "ImBynderDraw.h"
+#include "ImBynderManager.h"
+#include "ImBynderJson.h"
 
 namespace ImBynder
 {
@@ -19,7 +21,9 @@ private:
     {
         std::vector<std::string> path;
         void* ptr;
-        void (*draw)(const char*, void*);
+
+        bool (*draw)(const char*, void*);
+        void (*save)(const std::vector<std::string>&, const void*);
     };
 
     struct Group
@@ -68,11 +72,11 @@ private:
 
     // Draw arguments on ImGui
     template<class T>
-    static void DrawValue(const char* name, void* ptr)
+    static bool DrawValue(const char* name, void* ptr)
     {
         T* value = static_cast<T*>(ptr);
 
-        Draw::Draw(name, *value);
+        return Draw::Draw(name, *value);
     }
 
     // ƒpƒX‚É‰ˆ‚Á‚ÄƒJƒeƒSƒŠ‚ğ¶¬‚µA––’[‚É•Ï”‚ğ“o˜^‚·‚é
@@ -126,7 +130,10 @@ private:
         {
             ImGui::PushID(entry->ptr);
 
-            entry->draw(name.c_str(), entry->ptr);
+            if (entry->draw(name.c_str(), entry->ptr))
+            {
+				entry->save(entry->path, entry->ptr);
+            }
 
             ImGui::PopID();
         }
@@ -146,8 +153,14 @@ public:
         Entry entry;
 
         entry.path = SplitPath(name);
+
+        // •Û‘¶Ï‚İ‚Ì’l‚ğ“Ç‚İ‚Ş
+        // ‘¶İ‚µ‚È‚¯‚ê‚Î‰Šú’l‚ğJSON‚É“o˜^‚·‚é
+		JsonManager::LoadOrCreate(entry.path, instance);
+
         entry.ptr = std::addressof(instance);
         entry.draw = &DrawValue<T>;
+		entry.save = &JsonManager::SaveValue<T>;
 
         group.entries.insert_or_assign(entry.ptr, entry);
     }

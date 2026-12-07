@@ -38,6 +38,9 @@ public:
 		Vector3 position;
 		Quaternion rotation;
 		Vector3 scale;
+
+		DEFINE_JSON_SERIALIZATION(
+			Transform, position, rotation, scale);
 	};
 
 	ImGui::bynder_ptr<Transform> transform = ImGui::make_bynder(this, "Player/Transform", 
@@ -54,15 +57,17 @@ public:
 template<>
 struct ImBynder::Draw::Custom<Player::Transform>
 {
-	static void Draw(const char* name, Player::Transform& value)
+	static bool Draw(const char* name, Player::Transform& value)
 	{
+		bool changed = false;
 		if (ImGui::TreeNode(name))
 		{
-			ImBynder::Draw::Draw("position", value.position);
-			ImBynder::Draw::Draw("rotation", value.rotation);
-			ImBynder::Draw::Draw("scale", value.scale);
+			changed |= ImBynder::Draw::Draw("position", value.position);
+			changed |= ImBynder::Draw::Draw("rotation", value.rotation);
+			changed |= ImBynder::Draw::Draw("scale", value.scale);
 
 			ImGui::TreePop();
 		}
+		return changed;
 	}
 };

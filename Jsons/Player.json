@@ -1,0 +1,27 @@
+{
+    "Profile": {
+        "job": "JsonSaver",
+        "name": "John"
+    },
+    "Transform": {
+        "position": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "rotation": {
+            "w": 1.0,
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+        },
+        "scale": {
+            "x": 1.0,
+            "y": 1.0,
+            "z": 1.0
+        }
+    },
+    "health": 1000,
+    "isAlive": true,
+    "speed": 100.0
+}

@@ -45,18 +45,19 @@ namespace ImBynder::Draw
     template<class T>
     struct Custom
     {
-        static void Draw(const char* name, T& value)
+        static bool Draw(const char* name, T& value)
         {
             ImGui::Text("%s (Unsupported type)", name);
+            return false;
         }
     };
 
     template<class T>
-    void Draw(const char* name, T& value);
+    bool Draw(const char* name, T& value);
 
     // ImGuiÇ™óvãÅÇ∑ÇÈêÆêîå^Ç÷ïœä∑ÇµÇƒÇ©ÇÁï“èWÇ∑ÇÈ
     template<class ImType, class T>
-    void DrawIntegerAs(
+    bool DrawIntegerAs(
         const char* name,
         ImGuiDataType type,
         T& value)
@@ -66,32 +67,34 @@ namespace ImBynder::Draw
         if (ImGui::DragScalar(name, type, &temp, 1.0f))
         {
             value = static_cast<T>(temp);
+            return true;
         }
+        return false;
     }
 
     template<class T>
-    void DrawInteger(const char* name, T& value)
+    bool DrawInteger(const char* name, T& value)
     {
         if constexpr (std::is_signed_v<T>)
         {
             if constexpr (sizeof(T) == 1)
             {
-                DrawIntegerAs<ImS8>(
+                return DrawIntegerAs<ImS8>(
                     name, ImGuiDataType_S8, value);
             }
             else if constexpr (sizeof(T) == 2)
             {
-                DrawIntegerAs<ImS16>(
+                return DrawIntegerAs<ImS16>(
                     name, ImGuiDataType_S16, value);
             }
             else if constexpr (sizeof(T) == 4)
             {
-                DrawIntegerAs<ImS32>(
+                return DrawIntegerAs<ImS32>(
                     name, ImGuiDataType_S32, value);
             }
             else if constexpr (sizeof(T) == 8)
             {
-                DrawIntegerAs<ImS64>(
+                return DrawIntegerAs<ImS64>(
                     name, ImGuiDataType_S64, value);
             }
         }
@@ -99,28 +102,29 @@ namespace ImBynder::Draw
         {
             if constexpr (sizeof(T) == 1)
             {
-                DrawIntegerAs<ImU8>(
+                return DrawIntegerAs<ImU8>(
                     name, ImGuiDataType_U8, value);
             }
             else if constexpr (sizeof(T) == 2)
             {
-                DrawIntegerAs<ImU16>(
+                return DrawIntegerAs<ImU16>(
                     name, ImGuiDataType_U16, value);
             }
             else if constexpr (sizeof(T) == 4)
             {
-                DrawIntegerAs<ImU32>(
+                return DrawIntegerAs<ImU32>(
                     name, ImGuiDataType_U32, value);
             }
             else if constexpr (sizeof(T) == 8)
             {
-                DrawIntegerAs<ImU64>(
+                return DrawIntegerAs<ImU64>(
                     name, ImGuiDataType_U64, value);
             }
         }
+        return false;
     }
 
-    inline void DrawVector2(
+    inline bool DrawVector2(
         const char* name,
         float& x,
         float& y)
@@ -131,10 +135,12 @@ namespace ImBynder::Draw
         {
             x = values[0];
             y = values[1];
+            return true;
         }
+        return false;
     }
 
-    inline void DrawVector3(
+    inline bool DrawVector3(
         const char* name,
         float& x,
         float& y,
@@ -147,10 +153,12 @@ namespace ImBynder::Draw
             x = values[0];
             y = values[1];
             z = values[2];
+            return true;
         }
+        return false;
     }
 
-    inline void DrawVector4(
+    inline bool DrawVector4(
         const char* name,
         float& x,
         float& y,
@@ -165,10 +173,12 @@ namespace ImBynder::Draw
             y = values[1];
             z = values[2];
             w = values[3];
+            return true;
         }
+        return false;
     }
 
-    inline void DrawColor(const char* name, Color& value)
+    inline bool DrawColor(const char* name, Color& value)
     {
         float color[4] =
         {
@@ -184,7 +194,9 @@ namespace ImBynder::Draw
             value.y = color[1];
             value.z = color[2];
             value.w = color[3];
+            return true;
         }
+        return false;
     }
 
     // ImGuiÇÕUTF-8ÇégópÇ∑ÇÈÇΩÇﬂwstringÇïœä∑Ç∑ÇÈ
@@ -210,7 +222,7 @@ namespace ImBynder::Draw
         return result;
     }
 
-    inline void DrawWString(
+    inline bool DrawWString(
         const char* name,
         std::wstring& value)
     {
@@ -224,7 +236,7 @@ namespace ImBynder::Draw
 
             if (size == 0)
             {
-                return;
+                return false;
             }
 
             std::wstring result(size, L'\0');
@@ -236,11 +248,13 @@ namespace ImBynder::Draw
             result.pop_back();
 
             value = std::move(result);
+            return true;
         }
+        return false;
     }
 
     template<class T>
-    void DrawEnum(const char* name, T& value)
+    bool DrawEnum(const char* name, T& value)
     {
         const auto& items = EnumItems<T>::values;
 
@@ -251,11 +265,12 @@ namespace ImBynder::Draw
             std::string number = std::to_string(
                 static_cast<Underlying>(value));
 
-            ImGui::Text(
-                "%s: %s", name, number.c_str());
+            ImGui::Text("%s: %s", name, number.c_str());
 
-            return;
+            return false;
         }
+
+        bool changed = false;
 
         const char* preview = "Unknown";
 
@@ -276,7 +291,11 @@ namespace ImBynder::Draw
 
                 if (ImGui::Selectable(item.second, selected))
                 {
-                    value = item.first;
+                    if (!selected)
+                    {
+                        value = item.first;
+                        changed = true;
+                    }
                 }
 
                 if (selected)
@@ -287,23 +306,27 @@ namespace ImBynder::Draw
 
             ImGui::EndCombo();
         }
+
+        return changed;
     }
 
     // ìoò^Ç≥ÇÍÇΩå^Ç©ÇÁï`âÊï˚ñ@Çé©ìÆîªï Ç∑ÇÈ
     template<class T>
-    void Draw(const char* name, T& value)
+    bool Draw(const char* name, T& value)
     {
+		bool changed =false;
+
         if constexpr (std::is_same_v<T, bool>)
         {
-            ImGui::Checkbox(name, &value);
+            changed |=ImGui::Checkbox(name, &value);
         }
         else if constexpr (std::is_integral_v<T>)
         {
-            DrawInteger(name, value);
+            changed |=DrawInteger(name, value);
         }
         else if constexpr (std::is_same_v<T, float>)
         {
-            ImGui::DragFloat(name, &value, 0.1f);
+            changed |=ImGui::DragFloat(name, &value, 0.1f);
         }
         else if constexpr (std::is_floating_point_v<T>)
         {
@@ -313,35 +336,36 @@ namespace ImBynder::Draw
                 name, ImGuiDataType_Double, &temp, 0.1f))
             {
                 value = static_cast<T>(temp);
+                changed |=true;
             }
         }
         else if constexpr (std::is_same_v<T, std::string>)
         {
-            ImGui::InputText(name, &value);
+            changed =ImGui::InputText(name, &value);
         }
         else if constexpr (std::is_same_v<T, std::wstring>)
         {
-            DrawWString(name, value);
+            changed |=DrawWString(name, value);
         }
         else if constexpr (std::is_same_v<T, Color>)
         {
-            DrawColor(name, value);
+            changed |=DrawColor(name, value);
         }
         else if constexpr (
             std::is_base_of_v<XMFLOAT2, T> ||
             std::is_same_v<T, ImVec2>)
         {
-            DrawVector2(name, value.x, value.y);
+            changed |=DrawVector2(name, value.x, value.y);
         }
         else if constexpr (std::is_base_of_v<XMFLOAT3, T>)
         {
-            DrawVector3(name, value.x, value.y, value.z);
+            changed |=DrawVector3(name, value.x, value.y, value.z);
         }
         else if constexpr (
             std::is_base_of_v<XMFLOAT4, T> ||
             std::is_same_v<T, ImVec4>)
         {
-            DrawVector4(
+            changed |=DrawVector4(
                 name,
                 value.x,
                 value.y,
@@ -357,7 +381,7 @@ namespace ImBynder::Draw
                     std::string label =
                         "Row " + std::to_string(row);
 
-                    ImGui::DragFloat4(
+                    changed |=ImGui::DragFloat4(
                         label.c_str(),
                         value.m[row],
                         0.01f);
@@ -370,8 +394,8 @@ namespace ImBynder::Draw
         {
             if (ImGui::TreeNode(name))
             {
-                Draw("Position", value.position);
-                Draw("Direction", value.direction);
+                changed |= Draw("Position", value.position);
+                changed |= Draw("Direction", value.direction);
 
                 ImGui::TreePop();
             }
@@ -380,12 +404,12 @@ namespace ImBynder::Draw
         {
             if (ImGui::TreeNode(name))
             {
-                Draw("X", value.x);
-                Draw("Y", value.y);
-                Draw("Width", value.width);
-                Draw("Height", value.height);
-                Draw("MinDepth", value.minDepth);
-                Draw("MaxDepth", value.maxDepth);
+                changed |= Draw("X", value.x);
+                changed |= Draw("Y", value.y);
+                changed |= Draw("Width", value.width);
+                changed |=  Draw("Height", value.height);
+                changed |=  Draw("MinDepth", value.minDepth);
+                changed |= Draw("MaxDepth", value.maxDepth);
 
                 ImGui::TreePop();
             }
@@ -394,8 +418,8 @@ namespace ImBynder::Draw
         {
             if (ImGui::TreeNode(name))
             {
-                Draw("Center", value.Center);
-                Draw("Extents", value.Extents);
+                changed |= Draw("Center", value.Center);
+                changed |= Draw("Extents", value.Extents);
 
                 ImGui::TreePop();
             }
@@ -404,8 +428,8 @@ namespace ImBynder::Draw
         {
             if (ImGui::TreeNode(name))
             {
-                Draw("Center", value.Center);
-                Draw("Radius", value.Radius);
+                changed |=  Draw("Center", value.Center);
+                changed |= Draw("Radius", value.Radius);
 
                 ImGui::TreePop();
             }
@@ -415,9 +439,9 @@ namespace ImBynder::Draw
         {
             if (ImGui::TreeNode(name))
             {
-                Draw("Center", value.Center);
-                Draw("Extents", value.Extents);
-                Draw("Orientation", value.Orientation);
+                changed |= Draw("Center", value.Center);
+                changed |= Draw("Extents", value.Extents);
+                changed |= Draw("Orientation", value.Orientation);
 
                 ImGui::TreePop();
             }
@@ -427,23 +451,23 @@ namespace ImBynder::Draw
         {
             if (ImGui::TreeNode(name))
             {
-                Draw("Origin", value.Origin);
-                Draw("Orientation", value.Orientation);
+                changed |=  Draw("Origin", value.Origin);
+                changed |= Draw("Orientation", value.Orientation);
 
-                Draw("RightSlope", value.RightSlope);
-                Draw("LeftSlope", value.LeftSlope);
-                Draw("TopSlope", value.TopSlope);
-                Draw("BottomSlope", value.BottomSlope);
+                changed |= Draw("RightSlope", value.RightSlope);
+                changed |= Draw("LeftSlope", value.LeftSlope);
+                changed |= Draw("TopSlope", value.TopSlope);
+                changed |= Draw("BottomSlope", value.BottomSlope);
 
-                Draw("Near", value.Near);
-                Draw("Far", value.Far);
+                changed |= Draw("Near", value.Near);
+                changed |= Draw("Far", value.Far);
 
                 ImGui::TreePop();
             }
         }
         else if constexpr (std::is_enum_v<T>)
         {
-            DrawEnum(name, value);
+            changed |= DrawEnum(name, value);
         }
         else if constexpr (IsSequence<T>::value)
         {
@@ -465,11 +489,12 @@ namespace ImBynder::Draw
                         if (ImGui::Checkbox(label.c_str(), &temp))
                         {
                             value[i] = temp;
+                            changed |= true;
                         }
                     }
                     else
                     {
-                        Draw(label.c_str(), value[i]);
+                        changed |= Draw(label.c_str(), value[i]);
                     }
                 }
 
@@ -497,12 +522,13 @@ namespace ImBynder::Draw
                         {
                             value.reset();
                         }
+                        changed |= true;
                     }
                 }
 
                 if (value.has_value())
                 {
-                    Draw("Value", value.value());
+                    changed |= Draw("Value", value.value());
                 }
 
                 ImGui::TreePop();
@@ -510,7 +536,9 @@ namespace ImBynder::Draw
         }
         else
         {
-            Custom<T>::Draw(name, value);
+            changed |= Custom<T>::Draw(name, value);
         }
+
+        return changed;
     }
 }

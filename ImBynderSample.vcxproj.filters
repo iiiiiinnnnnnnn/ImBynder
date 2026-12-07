@@ -35,6 +35,9 @@
     <ClInclude Include="Source\Internal\Misc.h">
       <Filter>Source\Internal</Filter>
     </ClInclude>
+    <ClInclude Include="External\ImBynder\ImBynderJson.h">
+      <Filter>External\ImBynder</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <Filter Include="External">
@@ -49,5 +52,8 @@
     <Filter Include="Source\Internal">
       <UniqueIdentifier>{61573cc9-cff0-448d-844c-27c9dd27c209}</UniqueIdentifier>
     </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
   </ItemGroup>
 </Project>
