@@ -12,6 +12,41 @@ ImBynderは、`std::unique_ptr` のように直感的に使える、シンプル
 
 ゲーム開発における座標、移動速度、回転、色、当たり判定などの調整を簡略化し、変数ごとにImGuiの描画コードを書く手間を減らすことを目的としています。UnityのInspectorのような階層型のパラメータ編集をC++のコードから簡単に利用できます。
 
+## JSON Serialization Branch
+
+ImBynderには、通常のランタイムInspector機能に加え、JSONによるパラメータの永続化に対応した別ブランチがあります。
+
+JSON対応版では、従来と同じ `ImGui::make_bynder()` による変数宣言だけで、ImGuiへの登録、保存済みパラメータの読み込み、初期値の保存、ImGuiからの変更時の自動保存を行えます。
+
+```cpp
+ImGui::bynder_ptr<float> speed =
+    ImGui::make_bynder(this, "Player/Movement/Speed", 5.0f);
+```
+
+上記の変数は `Jsons/Player.json` に次の形式で保存されます。
+
+```json
+{
+    "Movement": {
+        "Speed": 5.0
+    }
+}
+```
+
+独自構造体も `DEFINE_JSON_SERIALIZATION(Transform, position, rotation, scale)` のように、保存対象のメンバを一度指定するだけでJSON変換関数を定義できます。
+
+| 機能 | 通常版（メインブランチ） | JSON対応版 |
+| --- | --- | --- |
+| ランタイムInspector | 対応 | 対応 |
+| 階層表示・自動登録解除 | 対応 | 対応 |
+| JSONの自動読み込み・保存 | 非対応 | 対応 |
+| 独自構造体のJSON変換マクロ | 非対応 | 対応 |
+| nlohmann/jsonへの依存 | なし | あり |
+
+JSON対応版を使用する場合は、[ブランチ一覧](https://github.com/iiiiiinnnnnnnn/ImBynder/branches) からJSON対応ブランチへ切り替え、そのブランチのREADMEを参照してください。
+
+JSON対応版では、MSVCの標準準拠プリプロセッサ（`/Zc:preprocessor`）を有効にする必要があります。通常版には、このJSON機能による追加の設定は不要です。
+
 ## Screenshots
 
 ### コードの記述例（Visual Studio）
