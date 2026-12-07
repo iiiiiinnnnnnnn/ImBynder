@@ -35,7 +35,8 @@ namespace ImGui
 		return bynder_ptr<T>(parentPtr, name, std::move(value));
 	}
 
-	// �^�������ł��Ȃ��ꍇ�͂��̂悤�ɃI�[�o�[���[�h��ǉ����Ă�������
+	// 型が共存できない場合はこのようにオーバーロードを追加してください
+	// (今回の競合：const char*, std::string, const wchar_t*, std::wstring)
 
 	inline bynder_ptr<std::string> make_bynder(
 		void* parentPtr,
