@@ -1,0 +1,18 @@
+<Project>
+  <ItemGroup>
+    <ExternalCpp Include="$(ProjectDir)\External\**\*.cpp" />
+  </ItemGroup>
+
+  <Target Name="AddExternalCpp" AfterTargets="BuildGenerateSources">
+    <ItemGroup>
+      <ClCompile Include="@(ExternalCpp)" />
+    </ItemGroup>
+  </Target>
+
+  <PropertyGroup>
+    <ComputeCompileInputsTargets>
+      AddExternalCpp;
+      $(ComputeCompileInputsTargets)
+    </ComputeCompileInputsTargets>
+  </PropertyGroup>
+</Project>

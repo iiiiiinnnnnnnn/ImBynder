@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="Source\Framework.cpp" />
+    <ClCompile Include="Source\ImGuiRenderer.cpp" />
+    <ClCompile Include="Source\Internal\Dialog.cpp">
+      <Filter>Source\Internal</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Internal\Graphics.cpp">
+      <Filter>Source\Internal</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Internal\Main.cpp">
+      <Filter>Source\Internal</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Source\Framework.h" />
+    <ClInclude Include="Source\ImGuiRenderer.h" />
+    <ClInclude Include="Source\Player.h" />
+    <ClInclude Include="External\ImBynder\ImBynderManager.h">
+      <Filter>External\ImBynder</Filter>
+    </ClInclude>
+    <ClInclude Include="External\ImBynder\ImBynder.h">
+      <Filter>External\ImBynder</Filter>
+    </ClInclude>
+    <ClInclude Include="External\ImBynder\ImBynderDraw.h">
+      <Filter>External\ImBynder</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Internal\Dialog.h">
+      <Filter>Source\Internal</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Internal\Graphics.h">
+      <Filter>Source\Internal</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Internal\Misc.h">
+      <Filter>Source\Internal</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="External">
+      <UniqueIdentifier>{2a2f2a98-4f0f-47d8-9e4c-3a19299018c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="External\ImBynder">
+      <UniqueIdentifier>{98a61fe1-996a-4088-bbab-b65a84455243}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source">
+      <UniqueIdentifier>{6acd2f4c-e996-4ff8-9c5c-2d884b931061}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Internal">
+      <UniqueIdentifier>{61573cc9-cff0-448d-844c-27c9dd27c209}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

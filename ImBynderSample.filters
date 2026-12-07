@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="External">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Source">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="External\ImBynder">
+      <UniqueIdentifier>{04f4a68b-930a-497e-8118-0c9fff8a2d8b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Internal">
+      <UniqueIdentifier>{88bcd075-3996-466c-a3fb-1619a0e96af3}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="External\ImBynder\ImBynder.h">
+      <Filter>External\ImBynder</Filter>
+    </ClInclude>
+    <ClInclude Include="External\ImBynder\ImBynderDraw.h">
+      <Filter>External\ImBynder</Filter>
+    </ClInclude>
+    <ClInclude Include="External\ImBynder\ImBynderManager.h">
+      <Filter>External\ImBynder</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Framework.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\ImGuiRenderer.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Player.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Internal\Dialog.h">
+      <Filter>Source\Internal</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Internal\Graphics.h">
+      <Filter>Source\Internal</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Internal\Misc.h">
+      <Filter>Source\Internal</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <None Include=".gitignore" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="Source\Framework.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\ImGuiRenderer.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Internal\Dialog.cpp">
+      <Filter>Source\Internal</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Internal\Graphics.cpp">
+      <Filter>Source\Internal</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Internal\Main.cpp">
+      <Filter>Source\Internal</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>
