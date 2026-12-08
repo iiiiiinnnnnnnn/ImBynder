@@ -22,6 +22,15 @@ namespace ImGui
 			ImBynder::Manager::Unregister(parentPtr, value);
 		}
 
+        bynder_ptr& operator=(T newValue)
+        {
+            value = std::move(newValue);
+            return *this;
+        }
+
+        T& get() { return value; }
+        const T& get() const { return value; }
+
 	private:
 		void* parentPtr;
 		std::string name;
