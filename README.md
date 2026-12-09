@@ -100,6 +100,47 @@ ImBynderManager::Draw();
 
 個々の変数について描画関数を呼び出す必要はありません。
 
+## GUIの編集可否
+
+editable は既定で true です。通常の変数では指定する必要はありません。
+GUIから編集させない変数だけ、make_bynder() の第4引数に false を指定します。
+
+~~~cpp
+ImGui::bynder_ptr<float> speed =
+    ImGui::make_bynder(this, "Player/Speed", 5.0f);
+
+ImGui::bynder_ptr<int> health =
+    ImGui::make_bynder(this, "Player/Health", 100, false);
+
+ImGui::bynder_ptr<std::string> name =
+    ImGui::make_bynder(this, "Player/Name", "Player1", false);
+
+ImGui::bynder_ptr<std::wstring> title =
+    ImGui::make_bynder(this, "Player/Title", L"Hero", false);
+~~~
+
+生成後も、公開メンバ editable への代入で編集可否を切り替えられます。
+描画のたびに現在の値を参照するため、再登録は不要です。
+
+~~~cpp
+speed.editable = false;
+speed.editable = true;
+speed.editable = isDebugMode;
+
+// GUIで編集できない間も、コードからの読み書きは可能
+health = 80;
+int currentHealth = health.get();
+health.get() -= 10;
+~~~
+
+編集不可の項目は、値を表示したままウィジェットを無効化します。
+構造体やコンテナでは、その項目内のウィジェットも対象になります。
+独自の描画処理を追加する場合は、ImGuiの無効状態を尊重してください。
+描画関数内で直接値を代入するなどの独自処理までは制限しません。
+
+登録先には値と editable のアドレスが保持されるため、bynder_ptr のコピー・ムーブは禁止しています。
+make_bynder() の戻り値からの初期化は、C++17のコピー省略により利用できます。
+
 ## API Reference
 
 ### `ImGui::bynder_ptr<T>`

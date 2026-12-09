@@ -19,6 +19,7 @@ private:
     {
         std::vector<std::string> path;
         void* ptr;
+        const bool* editable = nullptr;
         void (*draw)(const char*, void*);
     };
 
@@ -126,7 +127,9 @@ private:
         {
             ImGui::PushID(entry->ptr);
 
+            ImGui::BeginDisabled(entry->editable && !*entry->editable);
             entry->draw(name.c_str(), entry->ptr);
+            ImGui::EndDisabled();
 
             ImGui::PopID();
         }
@@ -137,7 +140,8 @@ public:
     static void Register(
         Owner* owner,
         const std::string& name,
-        T& instance)
+        T& instance,
+        const bool* editable = nullptr)
     {
         Group& group = GetGroups()[owner];
 
@@ -147,6 +151,7 @@ public:
 
         entry.path = SplitPath(name);
         entry.ptr = std::addressof(instance);
+        entry.editable = editable;
         entry.draw = &DrawValue<T>;
 
         group.entries.insert_or_assign(entry.ptr, entry);

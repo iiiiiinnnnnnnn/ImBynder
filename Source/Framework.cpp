@@ -17,9 +17,6 @@ Framework::Framework(HWND hWnd)
 
 	// IMGUI初期化
 	ImGuiRenderer::Initialize(hWnd, Graphics::Instance().GetDevice(), Graphics::Instance().GetDeviceContext());
-
-	// プレイヤー初期化
-	player.Initialize();
 }
 
 // デストラクタ
@@ -34,6 +31,8 @@ Framework::~Framework()
 // 更新処理
 void Framework::Update(float elapsedTime)
 {
+	player.Update(elapsedTime);
+
 	// IMGUIフレーム開始処理
 	ImGuiRenderer::NewFrame();
 }

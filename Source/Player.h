@@ -6,25 +6,15 @@
 class Player
 {
 public:
-	// プレイヤーは何も処理ありません。とりあえずgui出すだけ
-	void Initialize()
+	void Update(float elapsedTime)
 	{
+		time.get() += elapsedTime;
+		if(time.get() > 1.0f)
+		{
+			isAlive.editable = !isAlive.editable;
 
-	}
-
-	void Finalize()
-	{
-
-	}
-
-	void Update()
-	{
-
-	}
-
-	void Render()
-	{
-
+			time.get() = 0.0f;
+		}
 	}
 
 	using Vector3 = DirectX::SimpleMath::Vector3;
@@ -44,8 +34,8 @@ public:
 		Transform{Vector3::Zero, Quaternion::Identity, Vector3::One});
 
 	ImGui::bynder_ptr<int> health = ImGui::make_bynder(this, "Player/health", 100);
-	ImGui::bynder_ptr<bool> isAlive = ImGui::make_bynder(this, "Player/isAlive", true);
-	ImGui::bynder_ptr<float> speed = ImGui::make_bynder(this, "Player/speed", 5.0f);
+	ImGui::bynder_ptr<bool> isAlive = ImGui::make_bynder(this, "Player/isAlive(editability toggles every second)", true, false);
+	ImGui::bynder_ptr<float> time = ImGui::make_bynder(this, "Player/time", 0.0f);
 	ImGui::bynder_ptr<std::string> name = ImGui::make_bynder(this, "Player/Profile/name", "Kitty");
 	ImGui::bynder_ptr<std::wstring> title = ImGui::make_bynder(this, "Player/Profile/job", L"Hero");
 };

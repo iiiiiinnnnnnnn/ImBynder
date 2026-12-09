@@ -1,8 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <ClCompile Include="Source\Framework.cpp" />
-    <ClCompile Include="Source\ImGuiRenderer.cpp" />
     <ClCompile Include="Source\Internal\Dialog.cpp">
       <Filter>Source\Internal</Filter>
     </ClCompile>
@@ -12,11 +10,14 @@
     <ClCompile Include="Source\Internal\Main.cpp">
       <Filter>Source\Internal</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Framework.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\ImGuiRenderer.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Source\Framework.h" />
-    <ClInclude Include="Source\ImGuiRenderer.h" />
-    <ClInclude Include="Source\Player.h" />
     <ClInclude Include="External\ImBynder\ImBynderManager.h">
       <Filter>External\ImBynder</Filter>
     </ClInclude>
@@ -34,6 +35,15 @@
     </ClInclude>
     <ClInclude Include="Source\Internal\Misc.h">
       <Filter>Source\Internal</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Player.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Framework.h">
+      <Filter>Source</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\ImGuiRenderer.h">
+      <Filter>Source</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
