@@ -23,5 +23,7 @@
     },
     "health": 1000,
     "isAlive": true,
-    "speed": 100.0
+    "isAlive(editability toggles every second)": true,
+    "speed": 100.0,
+    "time": 0.0
 }

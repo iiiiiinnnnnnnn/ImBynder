@@ -21,6 +21,7 @@ private:
     {
         std::vector<std::string> path;
         void* ptr;
+        const bool* editable = nullptr;
 
         bool (*draw)(const char*, void*);
         void (*save)(const std::vector<std::string>&, const void*);
@@ -130,7 +131,12 @@ private:
         {
             ImGui::PushID(entry->ptr);
 
-            if (entry->draw(name.c_str(), entry->ptr))
+            bool editable = !entry->editable || *entry->editable;
+            ImGui::BeginDisabled(!editable);
+            bool changed = entry->draw(name.c_str(), entry->ptr);
+            ImGui::EndDisabled();
+
+            if (editable && changed)
             {
 				entry->save(entry->path, entry->ptr);
             }
@@ -144,7 +150,8 @@ public:
     static void Register(
         Owner* owner,
         const std::string& name,
-        T& instance)
+        T& instance,
+        const bool* editable = nullptr)
     {
         Group& group = GetGroups()[owner];
 
@@ -159,6 +166,7 @@ public:
 		JsonManager::LoadOrCreate(entry.path, instance);
 
         entry.ptr = std::addressof(instance);
+        entry.editable = editable;
         entry.draw = &DrawValue<T>;
 		entry.save = &JsonManager::SaveValue<T>;
 

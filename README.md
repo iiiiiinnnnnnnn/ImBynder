@@ -146,6 +146,47 @@ JSONはファイル単位でメモリに保持されるため、変数の登録�
 
 複合型は登録項目全体を保存するため、構造体の一部をImGuiで編集すると、他のメンバの現在値も一緒に保存されます。
 
+## GUIの編集可否
+
+editable は既定で true です。GUIから編集させない場合だけ、
+make_bynder() の第4引数に false を指定します。
+
+~~~cpp
+ImGui::bynder_ptr<float> speed =
+    ImGui::make_bynder(this, "Player/Speed", 5.0f);
+
+ImGui::bynder_ptr<int> health =
+    ImGui::make_bynder(this, "Player/Health", 100, false);
+
+ImGui::bynder_ptr<std::string> name =
+    ImGui::make_bynder(this, "Player/Name", "Player1", false);
+
+speed.editable = isDebugMode;
+
+// GUIで編集できなくても、コードからの読み書きは可能
+health = 80;
+int currentHealth = health.get();
+~~~
+
+描画のたびに editable を参照するため、変更後の再登録は不要です。
+文字列・ワイド文字列でも同じ指定を利用できます。
+
+編集不可の項目は値を表示したままウィジェットを無効化し、
+そのフレームのGUI編集によるJSON保存も行いません。
+独自描画もImGuiの無効状態を尊重してください。
+独自描画内で直接値を代入する処理までは制限しません。
+
+editable 自体はJSONに保存しません。編集不可でも、生成時のJSON読み込みと
+不足項目の初期値保存は従来どおり行います。
+コードから値を代入しただけではJSONへ保存されません。
+
+登録先には値と editable のアドレスが保持されるため、
+bynder_ptr のコピー・ムーブは禁止しています。
+make_bynder() の戻り値からの初期化はC++17のコピー省略で利用できます。
+
+Playerサンプルでは、isAlive の編集可否を約1秒ごとに切り替えます。
+登録パスは Player/isAlive(editability toggles every second) です。旧キー Player/isAlive の保存値は自動移行されず、新しいキーに初期値が作成されます。
+
 ## API Reference
 
 ### `ImGui::bynder_ptr<T>` / `ImGui::make_bynder(owner, name, value)`
